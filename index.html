@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج المعادلة التربيعية مع المصفوفات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-border: #333;
+            --light-text: #f0f0f0;
+            --medium-text: #aaa;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            background-color: var(--dark-card);
+            border-radius: 10px;
+        }
+        
+        h1 {
+            color: var(--success-color);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: var(--medium-text);
+            font-size: 1.2rem;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            color: var(--light-text);
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .section {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid var(--dark-border);
+            transition: transform 0.3s;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--dark-border);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--accent-color);
+        }
+        
+        .equation-box {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-right: 5px solid var(--primary-color);
+            font-family: 'Cambria Math', serif;
+            font-size: 1.3rem;
+            line-height: 2;
+        }
+        
+        .equation {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .variable {
+            color: var(--warning-color);
+        }
+        
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(67, 97, 238, 0.1);
+            border-radius: 8px;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-left: 10px;
+        }
+        
+        .matrix-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .control-group label {
+            color: var(--medium-text);
+            font-size: 0.9rem;
+        }
+        
+        .control-group input, .control-group select {
+            padding: 10px;
+            background-color: var(--dark-bg);
+            border: 1px solid var(--dark-border);
+            border-radius: 5px;
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+        
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        button.accent {
+            background-color: var(--accent-color);
+        }
+        
+        button.accent:hover {
+            background-color: #d63384;
+        }
+        
+        .matrix-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .matrix {
+            border-collapse: collapse;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .matrix td {
+            width: 70px;
+            height: 70px;
+            text-align: center;
+            border: 1px solid var(--dark-border);
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        
+        .matrix td:hover {
+            background-color: rgba(67, 97, 238, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .result-box {
+            background-color: rgba(76, 201, 240, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-right: 5px solid var(--success-color);
+        }
+        
+        .result-title {
+            color: var(--success-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--light-text);
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        
+        .step-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            color: var(--light-text);
+            margin-bottom: 5px;
+        }
+        
+        .step-content p {
+            color: var(--medium-text);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid var(--dark-border);
+            color: var(--medium-text);
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .explanation {
+            background-color: rgba(248, 150, 30, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-right: 3px solid var(--warning-color);
+        }
+        
+        .sqrt {
+            border-top: 1px solid var(--light-text);
+            padding-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i> تغيير الثيم
+    </button>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> نموذج المعادلة التربيعية مع المصفوفات</h1>
+            <p class="subtitle">معادلة جبرية حقيقية فيها 𝑥 و 𝑥² مع تعويض مباشر وحل بخطوات ثابتة</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="left-column">
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-sitemap"></i> الفكرة الأساسية للنموذج</h2>
+                    <div class="equation-box">
+                        لدينا 15 نقطة ← عدد النقاط = 15<br>
+                        مجموع قيم النقاط = 120<br>
+                        نعرّف: <span class="variable">𝑥 = قيمة النقطة الواحدة</span><br>
+                        إذن: <span class="equation">15𝑥 = 120</span><br>
+                        نقسم الطرفين على 15: <span class="equation">𝑥 = 8</span>
+                    </div>
+                    
+                    <div class="explanation">
+                        <p><i class="fas fa-lightbulb"></i> هذه ليست خدعة رياضية، بل نموذج توزيع بسيط: 120 ريال ÷ 15 شخص = 8 ريال لكل شخص.</p>
+                    </div>
+                    
+                    <div class="steps-container">
+                        <div class="step-item">
+                            <div class="step-icon">1</div>
+                            <div class="step-content">
+                                <h4>تحديد المتغير</h4>
+                                <p>نعرّف المتغير الأساسي في المسألة: 𝑥 = قيمة النقطة الواحدة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-icon">2</div>
+                            <div class="step-content">
+                                <h4>كتابة المعادلة الخطية</h4>
+                                <p>نربط بين عدد العناصر وقيمتها الإجمالية: 15𝑥 = 120</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-item">
+                            <div class="step-icon">3</div>
+                            <div class="step-content">
+                                <h4>الحل البسيط</h4>
+                                <p>بقسمة الطرفين على 15 نحصل على: 𝑥 = 8</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-square-root-alt"></i> إدخال التربيع (المعادلة التربيعية)</h2>
+                    <div class="equation-box">
+                        نأخذ القيمة الأساسية: <span class="equation">𝑥 = 8</span><br>
+                        نبني معادلة تربيعية منطقية: <span class="equation">𝑥² + 𝑥 = 8</span><br>
+                        ننقل 8 للطرف الآخر: <span class="equation">𝑥² + 𝑥 - 8 = 0</span>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span> تحديد معاملات المعادلة التربيعية:
+                        <div class="equation-box">
+                            𝑎 = 1, 𝑏 = 1, 𝑐 = -8
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">2</span> حساب المميز (دلتا Δ):
+                        <div class="equation-box">
+                            Δ = 𝑏² - 4𝑎𝑐 = (1)² - 4×(1)×(-8) = 1 + 32 = 33
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">3</span> حل المعادلة باستخدام القانون:
+                        <div class="equation-box">
+                            𝑥 = [-𝑏 ± √Δ] / 2𝑎 = [-1 ± √33] / 2
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">4</span> نأخذ الجذر الموجب فقط (لأنه يمثل قيمة حقيقية):
+                        <div class="equation-box">
+                            𝑥 = (-1 + √33) / 2 ≈ 2.372
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="right-column">
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-th"></i> مصفوفات تفاعلية</h2>
+                    
+                    <div class="matrix-controls">
+                        <div class="control-group">
+                            <label for="rows"><i class="fas fa-grip-lines"></i> عدد الصفوف</label>
+                            <input type="number" id="rows" min="1" max="10" value="3">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="cols"><i class="fas fa-grip-lines-vertical"></i> عدد الأعمدة</label>
+                            <input type="number" id="cols" min="1" max="10" value="5">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="matrixType"><i class="fas fa-cog"></i> نوع القيم</label>
+                            <select id="matrixType">
+                                <option value="x">𝑥 (القيمة الأساسية)</option>
+                                <option value="x_squared">𝑥² (القيمة التربيعية)</option>
+                                <option value="equation">𝑥² + 𝑥 - 8 (المعادلة)</option>
+                                <option value="custom">قيم مخصصة</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 20px 0;">
+                        <button id="generateMatrix"><i class="fas fa-magic"></i> إنشاء المصفوفة</button>
+                        <button id="calculateSum" class="accent"><i class="fas fa-calculator"></i> حساب المجموع</button>
+                        <button id="clearMatrix"><i class="fas fa-trash"></i> مسح المصفوفة</button>
+                    </div>
+                    
+                    <div class="matrix-container">
+                        <table class="matrix" id="matrixTable">
+                            <!-- المصفوفة ستُنشأ هنا بالجافاسكريبت -->
+                        </table>
+                    </div>
+                    
+                    <div class="result-box">
+                        <div class="result-title">نتائج المصفوفة</div>
+                        <div id="matrixResults">
+                            <p>عدد العناصر: <span id="elementCount" class="result-value">0</span></p>
+                            <p>مجموع القيم: <span id="totalSum" class="result-value">0</span></p>
+                            <p>متوسط القيم: <span id="averageValue" class="result-value">0</span></p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-exchange-alt"></i> التعويض المباشر</h2>
+                    
+                    <div class="equation-box">
+                        المعادلة العامة: <span class="equation">𝑛 × 𝑥 = القيمة</span><br>
+                        حيث 𝑛 = عدد العناصر<br>
+                        و 𝑥 = (-1 + √33) / 2 ≈ 2.372
+                    </div>
+                    
+                    <div class="matrix-controls">
+                        <div class="control-group">
+                            <label for="elementCountInput"><i class="fas fa-hashtag"></i> عدد العناصر (𝑛)</label>
+                            <input type="number" id="elementCountInput" min="1" max="100" value="4">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="xValue"><i class="fas fa-xmark"></i> قيمة 𝑥</label>
+                            <select id="xValue">
+                                <option value="8">8 (القيمة الخطية)</option>
+                                <option value="quadratic" selected>(-1 + √33)/2 ≈ 2.372 (القيمة التربيعية)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 20px 0;">
+                        <button id="calculateSubstitution"><i class="fas fa-bolt"></i> احسب بالتعويض المباشر</button>
+                    </div>
+                    
+                    <div class="result-box">
+                        <div class="result-title">نتيجة التعويض المباشر</div>
+                        <div id="substitutionResult">
+                            <p>عدد العناصر: <span id="substitutionCount" class="result-value">0</span></p>
+                            <p>قيمة 𝑥 المستخدمة: <span id="usedXValue" class="result-value">0</span></p>
+                            <p>القيمة الإجمالية: <span id="totalValue" class="result-value">0</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="explanation">
+                        <p><i class="fas fa-check-circle"></i> هذا هو جوهر النموذج: <span class="highlight">تعويض مباشر بدون تفكير إضافي</span>. بمجرد معرفة قيمة 𝑥، يمكن حساب قيمة أي مجموعة عناصر بضرب عددها في 𝑥.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> تمارين تدريبية</h2>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-question"></i></div>
+                    <div class="step-content">
+                        <h4>تمرين 1: النموذج الخطي</h4>
+                        <p>إذا كان لدينا 10 نقاط ومجموع قيمها 50، فما قيمة 𝑥؟</p>
+                        <button class="small-btn" onclick="showAnswer(1)">عرض الحل</button>
+                        <div id="answer1" style="display: none; margin-top: 10px; padding: 10px; background-color: rgba(0,0,0,0.2); border-radius: 5px;">
+                            10𝑥 = 50 → 𝑥 = 5
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-question"></i></div>
+                    <div class="step-content">
+                        <h4>تمرين 2: النموذج التربيعي</h4>
+                        <p>إذا كانت المعادلة التربيعية: 𝑥² + 𝑥 = 6، فما قيمة 𝑥؟</p>
+                        <button class="small-btn" onclick="showAnswer(2)">عرض الحل</button>
+                        <div id="answer2" style="display: none; margin-top: 10px; padding: 10px; background-color: rgba(0,0,0,0.2); border-radius: 5px;">
+                            𝑥² + 𝑥 - 6 = 0 → (𝑥+3)(𝑥-2) = 0 → 𝑥 = 2 أو 𝑥 = -3
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-question"></i></div>
+                    <div class="step-content">
+                        <h4>تمرين 3: التعويض المباشر</h4>
+                        <p>احسب قيمة 7 نقاط باستخدام 𝑥 = (-1 + √33)/2</p>
+                        <button class="small-btn" onclick="showAnswer(3)">عرض الحل</button>
+                        <div id="answer3" style="display: none; margin-top: 10px; padding: 10px; background-color: rgba(0,0,0,0.2); border-radius: 5px;">
+                            7 × [(-1 + √33)/2] ≈ 7 × 2.372 = 16.604
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-question"></i></div>
+                    <div class="step-content">
+                        <h4>تمرين 4: بناء مصفوفة</h4>
+                        <p>ابنِ مصفوفة 4×4 إذا كان مجموع قيمها 64. ما قيمة كل عنصر؟</p>
+                        <button class="small-btn" onclick="showAnswer(4)">عرض الحل</button>
+                        <div id="answer4" style="display: none; margin-top: 10px; padding: 10px; background-color: rgba(0,0,0,0.2); border-radius: 5px;">
+                            عدد العناصر = 16، 16𝑥 = 64 → 𝑥 = 4
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>تم تصميم هذه الصفحة التعليمية لتوضيح نموذج المعادلة الجبرية الحقيقية مع التعويض المباشر</p>
+            <p>الفكرة الأساسية: الرياضيات ليست صعبة، لكنها تُشرح غالبًا بطريقة خاطئة. هذا النموذج يعطيك طريقة واضحة.</p>
+            <p>✓ معادلة ✓ تعويض ✓ حل ✓ بدون خوف</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات التمرين
+        const quadraticValue = (-1 + Math.sqrt(33)) / 2;
+        
+        // عناصر DOM
+        const themeToggle = document.getElementById('themeToggle');
+        const generateMatrixBtn = document.getElementById('generateMatrix');
+        const calculateSumBtn = document.getElementById('calculateSum');
+        const clearMatrixBtn = document.getElementById('clearMatrix');
+        const calculateSubstitutionBtn = document.getElementById('calculateSubstitution');
+        const matrixTable = document.getElementById('matrixTable');
+        const elementCountEl = document.getElementById('elementCount');
+        const totalSumEl = document.getElementById('totalSum');
+        const averageValueEl = document.getElementById('averageValue');
+        const substitutionCountEl = document.getElementById('substitutionCount');
+        const usedXValueEl = document.getElementById('usedXValue');
+        const totalValueEl = document.getElementById('totalValue');
+        
+        // تبديل الثيم
+        let isDarkTheme = true;
+        themeToggle.addEventListener('click', function() {
+            isDarkTheme = !isDarkTheme;
+            
+            if (isDarkTheme) {
+                // العودة للثيم الدارك
+                document.documentElement.style.setProperty('--dark-bg', '#121212');
+                document.documentElement.style.setProperty('--dark-card', '#1e1e1e');
+                document.documentElement.style.setProperty('--light-text', '#f0f0f0');
+                document.documentElement.style.setProperty('--medium-text', '#aaa');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> تغيير الثيم';
+            } else {
+                // التغيير للثيم الفاتح
+                document.documentElement.style.setProperty('--dark-bg', '#f5f5f5');
+                document.documentElement.style.setProperty('--dark-card', '#ffffff');
+                document.documentElement.style.setProperty('--light-text', '#333');
+                document.documentElement.style.setProperty('--medium-text', '#666');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> تغيير الثيم';
+            }
+        });
+        
+        // إنشاء مصفوفة
+        function generateMatrix() {
+            const rows = parseInt(document.getElementById('rows').value);
+            const cols = parseInt(document.getElementById('cols').value);
+            const matrixType = document.getElementById('matrixType').value;
+            
+            // تحديث عدد العناصر
+            elementCountEl.textContent = rows * cols;
+            
+            // مسح المحتوى السابق
+            matrixTable.innerHTML = '';
+            
+            let totalSum = 0;
+            
+            // إنشاء الصفوف والأعمدة
+            for (let i = 0; i < rows; i++) {
+                const row = document.createElement('tr');
+                
+                for (let j = 0; j < cols; j++) {
+                    const cell = document.createElement('td');
+                    
+                    let cellValue;
+                    let displayValue;
+                    
+                    switch(matrixType) {
+                        case 'x':
+                            cellValue = 8;
+                            displayValue = '𝑥';
+                            break;
+                        case 'x_squared':
+                            cellValue = 64;
+                            displayValue = '𝑥²';
+                            break;
+                        case 'equation':
+                            cellValue = 56; // 64 + 8 - 8 = 64
+                            displayValue = '𝑥²+𝑥-8';
+                            break;
+                        case 'custom':
+                            cellValue = Math.floor(Math.random() * 10) + 1;
+                            displayValue = cellValue;
+                            break;
+                    }
+                    
+                    cell.textContent = displayValue;
+                    cell.dataset.value = cellValue;
+                    totalSum += cellValue;
+                    
+                    // إضافة تأثير تفاعلي عند النقر
+                    cell.addEventListener('click', function() {
+                        if (matrixType === 'custom') {
+                            const newValue = prompt('أدخل قيمة جديدة للخلية:', cellValue);
+                            if (newValue !== null && !isNaN(newValue)) {
+                                cell.textContent = newValue;
+                                cell.dataset.value = newValue;
+                                calculateMatrixSum();
+                            }
+                        }
+                    });
+                    
+                    row.appendChild(cell);
+                }
+                
+                matrixTable.appendChild(row);
+            }
+            
+            // تحديث النتائج
+            totalSumEl.textContent = totalSum;
+            averageValueEl.textContent = (totalSum / (rows * cols)).toFixed(2);
+        }
+        
+        // حساب مجموع المصفوفة
+        function calculateMatrixSum() {
+            const cells = matrixTable.querySelectorAll('td');
+            let totalSum = 0;
+            let elementCount = 0;
+            
+            cells.forEach(cell => {
+                const value = parseFloat(cell.dataset.value) || 0;
+                totalSum += value;
+                elementCount++;
+            });
+            
+            elementCountEl.textContent = elementCount;
+            totalSumEl.textContent = totalSum;
+            averageValueEl.textContent = elementCount > 0 ? (totalSum / elementCount).toFixed(2) : 0;
+        }
+        
+        // مسح المصفوفة
+        function clearMatrix() {
+            matrixTable.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 30px; color: var(--medium-text)">لم يتم إنشاء مصفوفة بعد. استخدم زر "إنشاء المصفوفة"</td></tr>';
+            elementCountEl.textContent = '0';
+            totalSumEl.textContent = '0';
+            averageValueEl.textContent = '0';
+        }
+        
+        // حساب التعويض المباشر
+        function calculateSubstitution() {
+            const elementCount = parseInt(document.getElementById('elementCountInput').value);
+            const xType = document.getElementById('xValue').value;
+            
+            let xValue;
+            if (xType === '8') {
+                xValue = 8;
+            } else {
+                xValue = quadraticValue;
+            }
+            
+            const totalValue = elementCount * xValue;
+            
+            substitutionCountEl.textContent = elementCount;
+            usedXValueEl.textContent = xType === '8' ? '8' : quadraticValue.toFixed(3);
+            totalValueEl.textContent = totalValue.toFixed(3);
+        }
+        
+        // عرض إجابات التمارين
+        function showAnswer(exerciseNum) {
+            const answerDiv = document.getElementById(`answer${exerciseNum}`);
+            if (answerDiv.style.display === 'none' || answerDiv.style.display === '') {
+                answerDiv.style.display = 'block';
+            } else {
+                answerDiv.style.display = 'none';
+            }
+        }
+        
+        // تهيئة الأحداث
+        generateMatrixBtn.addEventListener('click', generateMatrix);
+        calculateSumBtn.addEventListener('click', calculateMatrixSum);
+        clearMatrixBtn.addEventListener('click', clearMatrix);
+        calculateSubstitutionBtn.addEventListener('click', calculateSubstitution);
+        
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('DOMContentLoaded', function() {
+            clearMatrix();
+            calculateSubstitution();
+            
+            // إضافة أنماط للأزرار الصغيرة
+            const style = document.createElement('style');
+            style.textContent = `
+                .small-btn {
+                    padding: 8px 16px;
+                    font-size: 0.9rem;
+                    background-color: var(--dark-border);
+                }
+                .small-btn:hover {
+                    background-color: var(--primary-color);
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
